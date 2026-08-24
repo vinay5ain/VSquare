@@ -1597,6 +1597,103 @@
     </section>
 
 
+    <!-- ================= ABOUT US ================= -->
+    <section id="about" class="about-section">
+        <div class="section-heading">
+            <span class="badge">ABOUT V²</span>
+            <h2>Meet the people behind the work</h2>
+            <p>Three people, one focused team, and a simple promise: make digital work feel easier.</p>
+        </div>
+
+        <div class="team-container">
+            <article class="team-card">
+                <img src="assets/Vinaysain.jpeg" alt="Vinay Sain" class="team-photo">
+                <div class="team-content">
+                    <span class="team-role">Strategy &amp; Technology</span>
+                    <h3>Vinay Sain</h3>
+                    <p>Turns business goals into practical digital systems that are clear, useful, and ready to grow.</p>
+                    <div class="team-links" aria-label="Vinay Sain social links">
+                        <a href="https://github.com/vinay5ain" target="_blank" rel="noreferrer">GitHub</a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="team-card">
+                <img src="assets/viditjain.jpeg" alt="Vidit Jain" class="team-photo">
+                <div class="team-content">
+                    <span class="team-role">Creative &amp; Content</span>
+                    <h3>Vidit Jain</h3>
+                    <p>Shapes content and visual ideas into digital experiences people notice and remember.</p>
+                    <div class="team-links" aria-label="Vidit Jain social links">
+                        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="team-card">
+                <img src="assets/sonaliviswa.jpeg" alt="Sonali Viswa" class="team-photo">
+                <div class="team-content">
+                    <span class="team-role">Client Success</span>
+                    <h3>Sonali Viswa</h3>
+                    <p>Keeps projects organised, communication easy, and every client moving confidently forward.</p>
+                    <div class="team-links" aria-label="Sonali Viswa social links">
+                        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+    <!-- ================= CONTACT US ================= -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-copy">
+                <span class="badge">CONTACT US</span>
+                <h2>Have a digital task in mind?</h2>
+                <p>Tell us what you need. The V² team will review your request and get back to you shortly.</p>
+                <a class="contact-email" href="mailto:hello@v2digital.agency">hello@v2digital.agency</a>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+                <div class="contact-field-row">
+                    <label>
+                        Name
+                        <input type="text" name="name" placeholder="Your name" required>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" placeholder="you@example.com" required>
+                    </label>
+                </div>
+                <label>
+                    What can we help with?
+                    <select name="service" required>
+                        <option value="" selected disabled>Select a service</option>
+                        <option>Website Development</option>
+                        <option>Instagram Reels Management</option>
+                        <option>WhatsApp Management</option>
+                        <option>Digital Solutions</option>
+                        <option>Something else</option>
+                    </select>
+                </label>
+                <label>
+                    Message
+                    <textarea name="message" rows="5" placeholder="Tell us a little about your requirement" required></textarea>
+                </label>
+                <button type="submit" class="contact-submit">Send Message</button>
+                <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+
     <!-- ================= FOOTER ================= -->
     <footer>
 
@@ -1636,7 +1733,7 @@
                 <h4>ABOUT</h4>
                 <a href="#">Our Story</a>
                 <a href="#">How It Works</a>
-                <a href="#">Contact Us</a>
+                <a href="#contact">Contact Us</a>
             </div>
 
 

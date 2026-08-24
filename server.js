@@ -43,6 +43,23 @@ const plans = {
 // Kept in memory for this small starter project. Use a database in production.
 const pendingOrders = new Map();
 
+app.post("/contact", (req, res) => {
+    const { name, email, service, message } = req.body;
+
+    if (!name || !email || !service || !message) {
+        return res.status(400).json({
+            success: false,
+            message: "Please complete all contact fields."
+        });
+    }
+
+    console.log(`Contact request from ${name} (${email}) about ${service}: ${message}`);
+    res.json({
+        success: true,
+        message: "Thanks for reaching out. We will be in touch shortly."
+    });
+});
+
 
 // ===============================
 // CREATE RAZORPAY ORDER

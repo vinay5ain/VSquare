@@ -485,6 +485,194 @@ body.modal-open {
 }
 
 
+/* ================= ABOUT US ================= */
+
+.about-section {
+    padding: 85px 6% 90px;
+    background: var(--bg);
+}
+
+.team-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.team-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(20, 40, 80, .04);
+}
+
+.team-photo {
+    display: block;
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.team-content {
+    padding: 22px;
+}
+
+.team-role {
+    color: var(--mint);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.team-content h3 {
+    margin: 5px 0 8px;
+    color: var(--dark);
+    font-size: 19px;
+}
+
+.team-content p {
+    min-height: 57px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.team-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.team-links a,
+.contact-email {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.team-links a:hover,
+.contact-email:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= CONTACT US ================= */
+
+.contact-section {
+    padding: 85px 6% 90px;
+    background: white;
+}
+
+.contact-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 70px;
+    align-items: start;
+}
+
+.contact-copy .badge {
+    margin-bottom: 18px;
+}
+
+.contact-copy h2 {
+    max-width: 380px;
+    margin-bottom: 14px;
+    color: var(--dark);
+    font-size: 32px;
+    line-height: 1.15;
+}
+
+.contact-copy p {
+    max-width: 370px;
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-form {
+    display: grid;
+    gap: 15px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(20, 40, 80, .05);
+}
+
+.contact-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 12px;
+    color: var(--text);
+    background: #fbfdff;
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(36, 99, 235, .12);
+}
+
+.contact-submit {
+    height: 42px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--blue);
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.contact-submit:hover {
+    background: #1553d4;
+}
+
+.contact-submit:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.contact-status {
+    min-height: 18px;
+    color: var(--mint);
+    font-size: 11px;
+    text-align: center;
+}
+
+
 /* ================= FOOTER ================= */
 
 footer {
@@ -1002,6 +1190,16 @@ footer {
         max-width: 450px;
     }
 
+    .team-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .contact-container {
+        gap: 40px;
+    }
+
     .price-card.featured {
         transform: none;
     }
@@ -1023,9 +1221,19 @@ footer {
 @media (max-width: 500px) {
 
     .pricing-section,
-    .steps-section {
+    .steps-section,
+    .about-section,
+    .contact-section {
         padding-left: 20px;
         padding-right: 20px;
+    }
+
+    .contact-field-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        padding: 20px;
     }
 
     .section-heading h1,

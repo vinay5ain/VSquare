@@ -220,6 +220,33 @@ loginForm.addEventListener("submit", (event) => {
     loginStatus.textContent = "Client login is ready to connect to your backend.";
 });
 
+const contactForm = document.getElementById("contactForm");
+const contactStatus = document.getElementById("contactStatus");
+
+contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submitButton = contactForm.querySelector("button[type='submit']");
+    submitButton.disabled = true;
+    contactStatus.textContent = "Sending your message...";
+
+    try {
+        const response = await fetch("/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Unable to send message.");
+        contactStatus.textContent = result.message;
+        contactForm.reset();
+    } catch (error) {
+        contactStatus.textContent = error.message;
+        contactStatus.style.color = "#dc2626";
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
 // Service cards share one details panel, keeping users on this page.
 const serviceDetails = {
     reels: {
