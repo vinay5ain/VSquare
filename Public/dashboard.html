@@ -3,18 +3,394 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
   <title>V² Digital — Client Dashboard</title>
   <link rel="stylesheet" href="dashboard.css" />
 </head>
 <body>
-  <div class="shell"><aside class="sidebar" id="sidebar"><div class="logo"><div class="logo-mark">V²</div><div><b>V² Digital</b><span>0 DIGITAL STRESS</span></div></div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav"><button class="active" data-view="dashboard"><span class="icon">▦</span>Overview</button><button data-view="services"><span class="icon">◈</span>Browse Services</button><button data-view="orders"><span class="icon">▤</span>My Orders</button><button data-view="tasks"><span class="icon">✓</span>Tasks <span class="count">5</span></button><button data-view="messages"><span class="icon">◌</span>Messages <span class="count">3</span></button></nav><div class="nav-label" style="margin-top:28px">ACCOUNT</div><nav class="nav"><button onclick="notify('Settings will be available soon.')"><span class="icon">⚙</span>Settings</button><button onclick="notify('Our support team has been notified.')"><span class="icon">?</span>Help & Support</button></nav><div class="sidebar-bottom"><div class="person"><div class="avatar">VS</div><div><b>Vinay Sharma</b><span>Client account</span></div></div><button class="signout" onclick="notify('You have been signed out safely.')">↪ Sign out</button></div></aside><main class="main"><header class="topbar"><div><button class="round-btn mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="eyebrow" id="eyebrow">Client workspace</div><h1 id="page-title">Good evening, Vinay 👋</h1><p id="page-subtitle">Here’s a snapshot of your digital growth.</p></div><div class="top-actions"><button class="round-btn" onclick="notify('You have 3 unread notifications.')">♧<i></i></button><div class="avatar">VS</div></div></header>
-      <section class="view active" id="view-dashboard"><div class="stats"><article class="stat"><div class="stat-icon" style="background:#eef0ff;color:#4f6cff">◈</div><div><small>ACTIVE SERVICES</small><strong>03</strong><small class="positive">↑ 1 this month</small></div></article><article class="stat"><div class="stat-icon" style="background:#fff3df;color:#ef9d2e">✓</div><div><small>PENDING TASKS</small><strong>05</strong><small>2 due this week</small></div></article><article class="stat"><div class="stat-icon" style="background:#e4f8f0;color:#13a76b">◎</div><div><small>COMPLETED</small><strong>18</strong><small class="positive">↑ 20% from last month</small></div></article><article class="stat"><div class="stat-icon" style="background:#f1f3f8;color:#34435f">₹</div><div><small>AMOUNT SPENT</small><strong>₹12.5k</strong><small>Lifetime value</small></div></article></div><div class="grid"><div><article class="card"><div class="card-heading"><h2>My active services</h2><button class="text-btn" onclick="showView('services')">Explore services →</button></div><div class="service-row"><div class="service-logo">◉</div><div class="service-info"><b>Instagram Management</b><span>Monthly plan · Renews 12 Nov 2026</span><div class="progress"><i style="width:88%"></i></div><span>8 of 9 scheduled posts published</span></div><span class="pill green">Active</span></div><div class="service-row"><div class="service-logo">⌘</div><div class="service-info"><b>Website Development</b><span>Business website · Current phase: Testing</span><div class="progress"><i style="width:70%"></i></div><span>70% project completion</span></div><span class="pill blue">In progress</span></div><div class="service-row"><div class="service-logo">◌</div><div class="service-info"><b>WhatsApp Management</b><span>Monthly plan · 420 replies handled</span></div><span class="pill green">Active</span></div></article><article class="card" style="margin-top:22px"><div class="card-heading"><h2>Recent activity</h2><button class="text-btn" onclick="showView('orders')">View all</button></div><div class="activity"><i class="activity-dot"></i><div><b>Instagram reel published successfully</b><span>Social media · 10 minutes ago</span></div></div><div class="activity"><i class="activity-dot" style="background:#13a76b;box-shadow:0 0 0 4px #e4f8f0"></i><div><b>Website homepage changes are ready for review</b><span>Website development · 2 hours ago</span></div></div><div class="activity"><i class="activity-dot" style="background:#f3a235;box-shadow:0 0 0 4px #fff3df"></i><div><b>Payment received for Instagram Management</b><span>Billing · Yesterday</span></div></div></article></div><aside><article class="card next-task"><h2>Next up</h2><p>Review your website’s User Acceptance Testing checklist before we move it live.</p><div class="date">◷ Due tomorrow, 5:00 PM</div><button class="text-btn" onclick="showView('tasks')">Review task →</button></article><article class="card help"><h2>Need a hand?</h2><p>Your success manager is available to help with requests, changes, or questions.</p><button class="primary" onclick="showView('messages')">Message your team</button></article></aside></div></section>
-      <section class="view" id="view-services"><div class="toolbar"><label class="search">⌕ <input id="service-search" placeholder="Search services, solutions, or outcomes..." oninput="filterServices()"></label><button class="primary" onclick="notify('Tell us what you need and we will prepare a proposal.')">Request a custom service</button></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All services</button><button class="filter" data-filter="growth">Growth</button><button class="filter" data-filter="website">Web & Technology</button><button class="filter" data-filter="support">Support</button></div><div class="catalog" id="catalog"></div></section><section class="view" id="view-orders"><article class="table-card"><div class="table-head"><div><h2>Order history</h2><p style="color:var(--muted);font-size:11px;margin:5px 0 0">Keep track of every project and subscription.</p></div><button class="primary" onclick="showView('services')">Browse services</button></div><table><thead><tr><th>Order</th><th>Service</th><th>Date</th><th>Status</th><th>Progress</th><th>Amount</th><th></th></tr></thead><tbody id="orders-body"></tbody></table></article></section><section class="view" id="view-tasks"><article class="card"><div class="card-heading"><div><h2>Tasks to keep things moving</h2><p style="margin:5px 0 0;color:var(--muted);font-size:11px">Complete requests and reviews to keep your projects on schedule.</p></div><button class="text-btn" onclick="notify('Task list refreshed.')">Refresh</button></div><div class="task-list" id="task-list"></div></article></section><section class="view" id="view-messages"><div class="message-layout"><aside class="conversations"><div class="eyebrow">Conversations</div><div class="conversation active"><div class="mini-avatar">VT</div><div><b>V² Project Team</b><span>Website review is ready</span></div></div><div class="conversation"><div class="mini-avatar">SM</div><div><b>Social Media Team</b><span>Your reel is live!</span></div></div></aside><div class="chat"><div class="chat-head">V² Project Team <span class="pill green" style="float:right">Online</span></div><div class="chat-body" id="chat-body"><div class="bubble">Hi Vinay! Your website homepage updates are ready for your review.</div><div class="bubble you">That’s great. I’ll review the checklist today.</div><div class="bubble">Perfect — let us know if you’d like anything refined before launch.</div></div><div class="chat-compose"><input id="message-input" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="primary" onclick="sendMessage()">Send</button></div></div></div></section></main></div><div class="modal" id="modal"><div class="modal-box"><button class="modal-close" onclick="closeModal()">×</button><h2 id="modal-title">Order details</h2><p id="modal-text">Your team is working on this service.</p><div class="order-summary" id="modal-summary"></div><button class="primary" onclick="closeModal()">Done</button></div></div><div class="notice" id="notice"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="index.html" aria-label="V² Digital home">
+        <span class="logo-mark">V²</span>
+        <span><b>V² Digital</b><small>0 DIGITAL STRESS</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" id="nav" aria-label="Workspace navigation">
+        <button class="active" data-view="dashboard" aria-current="page"><span class="icon">⌂</span>Overview</button>
+        <button data-view="services"><span class="icon">◈</span>Browse services</button>
+        <button data-view="orders"><span class="icon">▤</span>My orders</button>
+        <button data-view="tasks"><span class="icon">✓</span>Tasks <span class="count" id="task-count">4</span></button>
+        <button data-view="messages"><span class="icon">✉</span>Messages <span class="count">3</span></button>
+      </nav>
+      <div class="nav-label account-label">ACCOUNT</div>
+      <nav class="nav" aria-label="Account navigation">
+        <button type="button" onclick="notify('Account settings are not connected in this demo.')"><span class="icon">⚙</span>Settings</button>
+        <button type="button" onclick="showView('messages')"><span class="icon">?</span>Help &amp; support</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="person">
+          <div class="avatar">VK</div>
+          <div><b>Vinay Kumar Sain</b><span>Sample client account</span></div>
+        </div>
+        <button class="signout" type="button" onclick="notify('This preview has no active sign-in session.')">↪ Exit preview</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button class="round-btn mobile-menu" type="button" aria-label="Toggle navigation" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <div>
+            <div class="eyebrow" id="eyebrow">CLIENT WORKSPACE</div>
+            <h1 id="page-title">Welcome back, Vinay</h1>
+            <p id="page-subtitle">A clear view of your services, tasks, and recent updates.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="preview-tag"><i></i> Preview workspace</span>
+          <button class="round-btn notification-btn" type="button" aria-label="View updates" onclick="showView('tasks')">♧<i></i></button>
+          <div class="avatar top-avatar">VK</div>
+        </div>
+      </header>
+
+      <div class="demo-banner">
+        <span class="demo-icon">i</span>
+        <p><b>Sample dashboard</b> — figures and conversations below are illustrative. Login, saved records, and live updates are not connected.</p>
+      </div>
+
+      <section class="view active" id="view-dashboard" aria-labelledby="page-title">
+        <div class="stats">
+          <article class="stat">
+            <div class="stat-icon stat-blue">◈</div>
+            <div><small>ACTIVE SERVICES</small><strong id="active-service-total">2</strong><small class="stat-note">Across your workspace</small></div>
+          </article>
+          <article class="stat">
+            <div class="stat-icon stat-amber">✓</div>
+            <div><small>OPEN TASKS</small><strong id="open-task-total">4</strong><small class="stat-note">Reviews and details needed</small></div>
+          </article>
+          <article class="stat">
+            <div class="stat-icon stat-green">↗</div>
+            <div><small>IN PROGRESS</small><strong id="progress-total">1</strong><small class="stat-note">Project currently underway</small></div>
+          </article>
+          <article class="stat">
+            <div class="stat-icon stat-violet">▤</div>
+            <div><small>ORDERS</small><strong id="order-total">4</strong><small class="stat-note">Sample order history</small></div>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-main">
+            <article class="card">
+              <div class="card-heading">
+                <div><div class="section-kicker">YOUR WORK</div><h2>Services at a glance</h2></div>
+                <button class="text-btn" type="button" onclick="showView('services')">Explore services <span>→</span></button>
+              </div>
+              <div class="service-list" id="active-services"></div>
+            </article>
+
+            <article class="card activity-card">
+              <div class="card-heading">
+                <div><div class="section-kicker">LATEST UPDATES</div><h2>Recent activity</h2></div>
+                <button class="text-btn" type="button" onclick="showView('orders')">View orders <span>→</span></button>
+              </div>
+              <div class="activity-list">
+                <div class="activity"><span class="activity-mark mark-blue">↗</span><div><b>Website testing is in progress</b><span>Website Development <i>·</i> Sample update</span></div></div>
+                <div class="activity"><span class="activity-mark mark-green">✓</span><div><b>Monthly content schedule prepared</b><span>Instagram Reels Management <i>·</i> Sample update</span></div></div>
+                <div class="activity"><span class="activity-mark mark-amber">₹</span><div><b>Order added to your history</b><span>Billing <i>·</i> Sample update</span></div></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="overview-side">
+            <article class="next-task">
+              <div class="next-top"><span class="next-icon">✦</span><span class="next-label">NEXT ACTION</span></div>
+              <h2 id="next-task-title">Review website testing checklist</h2>
+              <p id="next-task-detail">Your feedback helps the team move the website project forward.</p>
+              <div class="next-date"><span>◷</span><span id="next-task-due">Due Jan 04, 2027</span></div>
+              <button type="button" class="next-button" onclick="showView('tasks')">Open task list <span>→</span></button>
+            </article>
+            <article class="card support-card">
+              <div class="support-icon">✉</div>
+              <h2>Need a hand?</h2>
+              <p>Send a note to the V² team. Messages in this preview stay in your browser only.</p>
+              <button class="primary" type="button" onclick="showView('messages')">Open messages</button>
+            </article>
+            <article class="mini-note">
+              <span class="mini-note-icon">✓</span>
+              <div><b>Built around your goals</b><span>Services, projects, and next steps in one place.</span></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-services" aria-label="Browse services">
+        <div class="section-intro"><div><div class="section-kicker">V² DIGITAL AGENCY</div><h2>Find the right support</h2><p>Explore the six service categories included in the agency catalog.</p></div><button class="primary" type="button" onclick="notify('Custom service requests are not connected in this demo.')">Request a custom service</button></div>
+        <div class="toolbar">
+          <label class="search"><span aria-hidden="true">⌕</span><input id="service-search" placeholder="Search services or outcomes..." autocomplete="off"></label>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter services">
+          <button class="filter active" type="button" data-filter="all">All services</button>
+          <button class="filter" type="button" data-filter="growth">Content &amp; growth</button>
+          <button class="filter" type="button" data-filter="website">Web &amp; technology</button>
+          <button class="filter" type="button" data-filter="support">Business support</button>
+        </div>
+        <div class="catalog" id="catalog"></div>
+      </section>
+
+      <section class="view" id="view-orders" aria-label="My orders">
+        <article class="table-card">
+          <div class="table-head"><div><div class="section-kicker">WORK HISTORY</div><h2>Orders &amp; subscriptions</h2><p>Example order records for dashboard preview only.</p></div><button class="primary" type="button" onclick="showView('services')">Browse services</button></div>
+          <div class="table-scroll"><table><thead><tr><th>Order</th><th>Service</th><th>Date</th><th>Status</th><th>Progress</th><th>Amount</th><th></th></tr></thead><tbody id="orders-body"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-tasks" aria-label="Tasks">
+        <article class="card">
+          <div class="card-heading"><div><div class="section-kicker">ACTION CENTRE</div><h2>Tasks &amp; approvals</h2><p class="card-description">Marking a task complete updates this local preview only.</p></div><span class="task-summary" id="task-summary">4 open</span></div>
+          <div class="task-list" id="task-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-messages" aria-label="Messages">
+        <div class="message-layout">
+          <aside class="conversations">
+            <div class="section-kicker">SAMPLE INBOX</div>
+            <button type="button" class="conversation active" data-conversation="team">
+              <span class="mini-avatar">V²</span><span class="conversation-copy"><b>V² Project Team</b><span>Website review is ready</span></span><i class="unread-dot"></i>
+            </button>
+            <button type="button" class="conversation" data-conversation="social">
+              <span class="mini-avatar social-avatar">SM</span><span class="conversation-copy"><b>Social Media Team</b><span>Content schedule prepared</span></span>
+            </button>
+          </aside>
+          <div class="chat">
+            <div class="chat-head"><span class="mini-avatar">V²</span><div><b id="chat-title">V² Project Team</b><span>Sample conversation · not delivered</span></div></div>
+            <div class="chat-body" id="chat-body" aria-live="polite"></div>
+            <form class="chat-compose" id="message-form">
+              <input id="message-input" aria-label="Write a message" placeholder="Write a message..." autocomplete="off">
+              <button class="primary" type="submit">Send <span>↗</span></button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" aria-label="Close dialog" onclick="closeModal()">×</button>
+      <div class="section-kicker">SAMPLE DETAILS</div>
+      <h2 id="modal-title">Order details</h2>
+      <p id="modal-text">This is illustrative information from the dashboard preview.</p>
+      <div class="order-summary" id="modal-summary"></div>
+      <button class="primary" type="button" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
   <script>
-    const products=[{name:'Instagram Management',price:'₹2,999',type:'growth',icon:'◉',desc:'Strategic content, reels, captions and scheduling for a consistent social presence.',delivery:'Monthly plan'},{name:'Website Development',price:'₹4,999',type:'website',icon:'⌘',desc:'A responsive, high-converting website tailored to your business and customers.',delivery:'Project based'},{name:'WhatsApp Management',price:'₹1,999',type:'support',icon:'◌',desc:'Faster customer replies, organised conversations and business communication.',delivery:'Monthly plan'},{name:'YouTube Shorts',price:'₹3,999',type:'growth',icon:'▷',desc:'Short-form content editing designed to earn attention and grow organic reach.',delivery:'Monthly plan'},{name:'Digital Automation',price:'Custom',type:'website',icon:'⚡',desc:'Cut repetitive work with tailored workflows and practical digital tools.',delivery:'Custom scope'},{name:'Job Search Matching',price:'₹2,999',type:'support',icon:'◫',desc:'Targeted job discovery and role matching based on your skills and goals.',delivery:'Monthly plan'}];
-    const orders=[['V2-ORD-109','Instagram Management','12 Oct 2026','In progress','blue',65,'₹8,499'],['V2-ORD-108','Website Development','10 Oct 2026','Waiting on you','orange',70,'₹4,999'],['V2-ORD-107','WhatsApp Management','03 Oct 2026','Active','green',100,'₹1,999'],['V2-ORD-106','Instagram Management','12 Sep 2026','Completed','green',100,'₹2,999']];const tasks=[['Review website testing checklist','Website Development · Due tomorrow',false,'High'],['Send brand photos for November reels','Instagram Management · Due 04 Nov',false,'Medium'],['Approve 3 scheduled post captions','Instagram Management · Due 05 Nov',false,'Medium'],['Share WhatsApp frequently asked questions','WhatsApp Management · Due 08 Nov',false,'Low'],['Confirm homepage final copy','Website Development · Completed',true,'Done']];const labels={dashboard:['Client workspace','Good evening, Vinay 👋','Here’s a snapshot of your digital growth.'],services:['Service marketplace','Find your next growth lever','Hand-picked digital services built around your goals.'],orders:['Your work','Orders & subscriptions','Track current projects and look back at completed work.'],tasks:['Action centre','Tasks & approvals','A few quick actions will keep every project moving.'],messages:['Support desk','Messages','Your dedicated team is one message away.']};
-    function renderProducts(){const term=document.getElementById('service-search')?.value.toLowerCase()||'';const active=document.querySelector('.filter.active')?.dataset.filter||'all';document.getElementById('catalog').innerHTML=products.filter(p=>(active==='all'||p.type===active)&&(`${p.name} ${p.desc}`.toLowerCase().includes(term))).map(p=>`<article class="product"><div class="product-top"><div class="product-icon">${p.icon}</div><div style="text-align:right"><small>STARTING AT</small><strong>${p.price}</strong></div></div><h3>${p.name}</h3><p>${p.desc}</p><footer><span>${p.delivery}</span><button class="text-btn" onclick="openService('${p.name}')">Details →</button></footer></article>`).join('')||'<p style="color:var(--muted)">No services match your search.</p>'}function renderOrders(){document.getElementById('orders-body').innerHTML=orders.map((o,i)=>`<tr><td class="order-id">${o[0]}</td><td class="order-service">${o[1]}</td><td>${o[2]}</td><td><span class="pill ${o[4]}">${o[3]}</span></td><td><div class="progress table-progress"><i style="width:${o[5]}%"></i></div><small style="color:var(--muted)">${o[5]}%</small></td><td><b>${o[6]}</b></td><td><button class="view-btn" onclick="openOrder(${i})">View</button></td></tr>`).join('')}function renderTasks(){document.getElementById('task-list').innerHTML=tasks.map((t,i)=>`<div class="task ${t[2]?'done':''}"><button class="check ${t[2]?'done':''}" aria-label="Toggle task" onclick="toggleTask(${i})"></button><div class="task-info"><b>${t[0]}</b><span>${t[1]}</span></div><span class="priority">${t[3]}</span></div>`).join('')}
-    function showView(view){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('view-'+view).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const l=labels[view];document.getElementById('eyebrow').textContent=l[0];document.getElementById('page-title').textContent=l[1];document.getElementById('page-subtitle').textContent=l[2];document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}function filterServices(){renderProducts()}document.getElementById('filters').addEventListener('click',e=>{if(!e.target.matches('.filter'))return;document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');renderProducts()});document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)});function toggleTask(i){tasks[i][2]=!tasks[i][2];renderTasks();notify(tasks[i][2]?'Task marked complete. Great work!':'Task marked as open.')}function openOrder(i){let o=orders[i];document.getElementById('modal-title').textContent=o[1];document.getElementById('modal-text').textContent=`${o[3]} — your V² team will keep you posted as work progresses.`;document.getElementById('modal-summary').innerHTML=`<div><span>Order number</span><b>${o[0]}</b></div><div><span>Placed on</span><b>${o[2]}</b></div><div><span>Progress</span><b>${o[5]}%</b></div><div><span>Total</span><b>${o[6]}</b></div>`;document.getElementById('modal').classList.add('open')}function openService(name){document.getElementById('modal-title').textContent=name;document.getElementById('modal-text').textContent='Interested in this service? Send your requirements and our team will prepare a tailored next step.';document.getElementById('modal-summary').innerHTML='<div><span>Response time</span><b>Within 1 business day</b></div><div><span>Consultation</span><b>Included</b></div>';document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}function notify(text){const n=document.getElementById('notice');n.textContent=text;n.classList.add('show');clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>n.classList.remove('show'),2600)}function sendMessage(){const i=document.getElementById('message-input'),v=i.value.trim();if(!v)return;document.getElementById('chat-body').insertAdjacentHTML('beforeend','<div class="bubble you"></div>');document.querySelector('#chat-body .bubble.you:last-child').textContent=v;i.value='';setTimeout(()=>{document.getElementById('chat-body').insertAdjacentHTML('beforeend','<div class="bubble">Thanks for your message! The team will get back to you shortly.</div>')},450)}renderProducts();renderOrders();renderTasks();
+    const services = [
+      { name: 'Instagram Reels Management', price: '₹2,999', category: 'growth', icon: '◉', description: 'Plan and publish short-form content to build a consistent social presence.', delivery: 'Monthly service' },
+      { name: 'WhatsApp Management', price: '₹1,999', category: 'support', icon: '◌', description: 'Organise customer conversations and keep business replies moving.', delivery: 'Monthly service' },
+      { name: 'Website Development', price: '₹4,999', category: 'website', icon: '⌘', description: 'A responsive website shaped around your business and customers.', delivery: 'Project based' },
+      { name: 'YouTube Shorts', price: '₹3,999', category: 'growth', icon: '▷', description: 'Create focused short-form video content for your channel.', delivery: 'Monthly service' },
+      { name: 'Job Search & Matching', price: 'From ₹2,999', category: 'support', icon: '⌕', description: 'Find relevant opportunities that match your skills and goals.', delivery: 'Tailored support' },
+      { name: 'Digital Solutions', price: '₹5,999', category: 'website', icon: '✳', description: 'Practical digital tools and workflows for everyday business needs.', delivery: 'Scoped to your needs' }
+    ];
+    const activeServices = [
+      { name: 'Instagram Reels Management', detail: 'Monthly content plan · 8 of 9 posts prepared', status: 'Active', tone: 'green', progress: 88, icon: '◉' },
+      { name: 'Website Development', detail: 'Business website · Testing phase', status: 'In progress', tone: 'blue', progress: 72, icon: '⌘' },
+      { name: 'WhatsApp Management', detail: 'Monthly support · Sample activity', status: 'Active', tone: 'green', progress: null, icon: '◌' }
+    ];
+    const orders = [
+      ['V2-ORD-109', 'Instagram Reels Management', '12 Dec 2026', 'In progress', 'blue', 65, '₹8,499'],
+      ['V2-ORD-108', 'Website Development', '10 Dec 2026', 'Waiting on you', 'orange', 72, '₹4,999'],
+      ['V2-ORD-107', 'WhatsApp Management', '03 Dec 2026', 'Active', 'green', 100, '₹1,999'],
+      ['V2-ORD-106', 'Instagram Reels Management', '12 Nov 2026', 'Completed', 'green', 100, '₹2,999']
+    ];
+    const tasks = [
+      ['Review website testing checklist', 'Website Development · Due Jan 04, 2027', false, 'High'],
+      ['Send brand photos for upcoming reels', 'Instagram Reels Management · Due Jan 06, 2027', false, 'Medium'],
+      ['Approve scheduled post captions', 'Instagram Reels Management · Due Jan 08, 2027', false, 'Medium'],
+      ['Share frequently asked questions', 'WhatsApp Management · Due Jan 10, 2027', false, 'Low'],
+      ['Confirm homepage copy', 'Website Development · Completed', true, 'Done']
+    ];
+    const conversations = {
+      team: { title: 'V² Project Team', messages: [['team', 'Hi Vinay! The website testing checklist is ready for your review.'], ['you', 'Thanks, I’ll take a look at the checklist.'], ['team', 'Great. Share any changes you would like us to make.']] },
+      social: { title: 'Social Media Team', messages: [['team', 'Your sample content schedule is ready to review.'], ['you', 'I’ll review the post captions next.'], ['team', 'Sounds good. Let us know if you want any edits.']] }
+    };
+    const labels = {
+      dashboard: ['CLIENT WORKSPACE', 'Welcome back, Vinay', 'A clear view of your services, tasks, and recent updates.'],
+      services: ['SERVICE CATALOG', 'Find the right support', 'Explore digital services for your business goals.'],
+      orders: ['WORK HISTORY', 'Orders & subscriptions', 'Track sample project progress and order history.'],
+      tasks: ['ACTION CENTRE', 'Tasks & approvals', 'Review the next steps across your sample projects.'],
+      messages: ['SUPPORT DESK', 'Messages', 'A sample conversation view for your client workspace.']
+    };
+
+    function renderServices() {
+      const term = document.getElementById('service-search').value.trim().toLowerCase();
+      const filter = document.querySelector('.filter.active').dataset.filter;
+      const matches = services.filter(service =>
+        (filter === 'all' || service.category === filter) &&
+        `${service.name} ${service.description}`.toLowerCase().includes(term)
+      );
+      document.getElementById('catalog').innerHTML = matches.map((service, index) => `
+        <article class="product">
+          <div class="product-top"><span class="product-icon">${service.icon}</span><span class="product-price"><small>STARTING AT</small><strong>${service.price}</strong></span></div>
+          <h3>${service.name}</h3><p>${service.description}</p>
+          <footer><span>${service.delivery}</span><button class="text-btn" type="button" data-service="${index}">Details <span>→</span></button></footer>
+        </article>`).join('') || '<p class="empty-state">No services match that search. Try another term.</p>';
+    }
+
+    function renderActiveServices() {
+      document.getElementById('active-services').innerHTML = activeServices.map(service => `
+        <div class="service-row">
+          <span class="service-logo">${service.icon}</span>
+          <div class="service-info"><b>${service.name}</b><span>${service.detail}</span>
+            ${service.progress === null ? '' : `<div class="progress"><i style="width:${service.progress}%"></i></div><span>${service.progress}% sample progress</span>`}
+          </div>
+          <span class="pill ${service.tone}">${service.status}</span>
+        </div>`).join('');
+      document.getElementById('active-service-total').textContent = activeServices.filter(service => service.status === 'Active').length;
+      document.getElementById('progress-total').textContent = activeServices.filter(service => service.status === 'In progress').length;
+    }
+
+    function renderOrders() {
+      document.getElementById('orders-body').innerHTML = orders.map((order, index) => `
+        <tr><td class="order-id">${order[0]}</td><td class="order-service">${order[1]}</td><td>${order[2]}</td>
+          <td><span class="pill ${order[4]}">${order[3]}</span></td>
+          <td><div class="progress table-progress"><i style="width:${order[5]}%"></i></div><small class="progress-label">${order[5]}%</small></td>
+          <td><b>${order[6]}</b></td><td><button class="view-btn" type="button" data-order="${index}">View</button></td></tr>`).join('');
+      document.getElementById('order-total').textContent = orders.length;
+    }
+
+    function renderTasks() {
+      const openCount = tasks.filter(task => !task[2]).length;
+      document.getElementById('task-count').textContent = openCount;
+      document.getElementById('open-task-total').textContent = openCount;
+      document.getElementById('task-summary').textContent = `${openCount} open`;
+      const nextTask = tasks.find(task => !task[2]);
+      if (nextTask) {
+        document.getElementById('next-task-title').textContent = nextTask[0];
+        document.getElementById('next-task-detail').textContent = `${nextTask[1].split(' · ')[0]} needs your attention.`;
+        document.getElementById('next-task-due').textContent = nextTask[1].split(' · ')[1];
+      }
+      document.getElementById('task-list').innerHTML = tasks.map((task, index) => `
+        <div class="task ${task[2] ? 'done' : ''}">
+          <button class="check ${task[2] ? 'done' : ''}" type="button" aria-label="${task[2] ? 'Reopen' : 'Complete'} ${task[0]}" aria-pressed="${task[2]}" data-task="${index}"></button>
+          <div class="task-info"><b>${task[0]}</b><span>${task[1]}</span></div><span class="priority ${task[3].toLowerCase()}">${task[3]}</span>
+        </div>`).join('');
+    }
+
+    function renderConversation(key) {
+      const conversation = conversations[key];
+      document.getElementById('chat-title').textContent = conversation.title;
+      document.getElementById('chat-body').innerHTML = conversation.messages.map(([sender, message]) =>
+        `<div class="bubble ${sender === 'you' ? 'you' : ''}">${escapeHtml(message)}</div>`
+      ).join('');
+      document.querySelectorAll('.conversation').forEach(button => button.classList.toggle('active', button.dataset.conversation === key));
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+    }
+
+    function showView(view) {
+      if (!labels[view]) return;
+      document.querySelectorAll('.view').forEach(section => section.classList.toggle('active', section.id === `view-${view}`));
+      document.querySelectorAll('#nav [data-view]').forEach(button => {
+        const selected = button.dataset.view === view;
+        button.classList.toggle('active', selected);
+        if (selected) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      const label = labels[view];
+      document.getElementById('eyebrow').textContent = label[0];
+      document.getElementById('page-title').textContent = label[1];
+      document.getElementById('page-subtitle').textContent = label[2];
+      document.getElementById('sidebar').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function notify(message) {
+      const notice = document.getElementById('notice');
+      notice.textContent = message;
+      notice.classList.add('show');
+      clearTimeout(window.noticeTimer);
+      window.noticeTimer = setTimeout(() => notice.classList.remove('show'), 2800);
+    }
+
+    function openDetails(title, text, summary) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-text').textContent = text;
+      document.getElementById('modal-summary').innerHTML = summary.map(([label, value]) =>
+        `<div><span>${escapeHtml(label)}</span><b>${escapeHtml(value)}</b></div>`
+      ).join('');
+      document.getElementById('modal').classList.add('open');
+      document.querySelector('.modal-close').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    document.getElementById('nav').addEventListener('click', event => {
+      const button = event.target.closest('[data-view]');
+      if (button) showView(button.dataset.view);
+    });
+    document.getElementById('service-search').addEventListener('input', renderServices);
+    document.getElementById('filters').addEventListener('click', event => {
+      const button = event.target.closest('.filter');
+      if (!button) return;
+      document.querySelectorAll('.filter').forEach(filter => filter.classList.toggle('active', filter === button));
+      renderServices();
+    });
+    document.getElementById('catalog').addEventListener('click', event => {
+      const button = event.target.closest('[data-service]');
+      if (!button) return;
+      const service = services[Number(button.dataset.service)];
+      openDetails(service.name, 'This is a sample service preview. No request or purchase will be submitted.', [['Starting price', service.price], ['Delivery', service.delivery]]);
+    });
+    document.getElementById('orders-body').addEventListener('click', event => {
+      const button = event.target.closest('[data-order]');
+      if (!button) return;
+      const order = orders[Number(button.dataset.order)];
+      openDetails(order[1], 'Illustrative order information. This preview is not connected to payment verification or saved client records.', [['Order number', order[0]], ['Placed on', order[2]], ['Status', order[3]], ['Progress', `${order[5]}%`], ['Amount', order[6]]]);
+    });
+    document.getElementById('task-list').addEventListener('click', event => {
+      const button = event.target.closest('[data-task]');
+      if (!button) return;
+      const task = tasks[Number(button.dataset.task)];
+      task[2] = !task[2];
+      renderTasks();
+      notify(task[2] ? 'Task completed in this preview.' : 'Task reopened in this preview.');
+    });
+    document.querySelector('.conversations').addEventListener('click', event => {
+      const button = event.target.closest('[data-conversation]');
+      if (button) renderConversation(button.dataset.conversation);
+    });
+    document.getElementById('message-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const input = document.getElementById('message-input');
+      const message = input.value.trim();
+      if (!message) return;
+      const key = document.querySelector('.conversation.active').dataset.conversation;
+      conversations[key].messages.push(['you', message]);
+      renderConversation(key);
+      input.value = '';
+      notify('Message shown in this preview only; it was not delivered.');
+    });
+    document.getElementById('modal').addEventListener('click', event => {
+      if (event.target.id === 'modal') closeModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeModal();
+    });
+
+    renderActiveServices();
+    renderOrders();
+    renderTasks();
+    renderServices();
+    renderConversation('team');
   </script>
 </body>
 </html>
